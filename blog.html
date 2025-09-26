@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - TechVision Insights</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== BASE STYLES (Copied for standalone integrity) ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #3b82f6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --text: #334155;
+            --gray: #64748b;
+            --card-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--text); overflow-x: hidden; }
+        h1, h2, h3 { line-height: 1.2; margin-bottom: 1rem; font-weight: 700; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .section { padding: 5rem 0; position: relative; }
+        .section:nth-child(even) { background: var(--light); }
+        .section-title { text-align: center; margin-bottom: 3rem; position: relative; }
+        .section-title h2 { font-size: 2.5rem; color: var(--dark); }
+        .section-title::after { content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 2px; }
+        .btn { display: inline-block; padding: 0.8rem 1.8rem; background: var(--primary); color: white; border-radius: 30px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; transition: all 0.3s ease; border: 2px solid var(--primary); cursor: pointer; position: relative; overflow: hidden; }
+        .btn:hover { background: transparent; color: var(--primary); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .btn-accent { background: var(--accent); border-color: var(--accent); }
+        .btn-accent:hover { color: var(--accent); }
+
+        /* Navigation & Footer (Structure only) */
+        nav { position: fixed; width: 100%; top: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.1); z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+        .logo::before { content: "⚡"; font-size: 1.8rem; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: color 0.3s ease; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--primary); transition: width 0.3s ease; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .cta-button { background: var(--primary); color: white; padding: 0.75rem 1.5rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); }
+        .cta-button:hover { background: var(--secondary); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4); }
+        .mobile-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+        footer { background: var(--dark); color: white; padding: 4rem 0 2rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+        .footer-col h3 { font-size: 1.3rem; margin-bottom: 1.5rem; position: relative; padding-bottom: 0.5rem; }
+        .footer-col h3::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 3px; background: var(--accent); border-radius: 3px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a { color: #adb5bd; transition: var(--transition); }
+        .footer-links a:hover { color: var(--accent); padding-left: 5px; }
+        .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .social-links a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; color: white; transition: var(--transition); }
+        .social-links a:hover { background: var(--accent); transform: translateY(-3px); }
+        .copyright { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); color: #adb5bd; font-size: 0.9rem; }
+        /* End Base Styles */
+
+
+        /* ===== BLOG PAGE SPECIFIC STYLES ===== */
+        .blog-hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.95) 0%, rgba(59, 130, 246, 0.95) 100%), 
+                        url('https://images.unsplash.com/photo-1515265126681-62d294df6158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            padding: 6rem 0 5rem;
+            text-align: center;
+            color: white;
+        }
+
+        .blog-hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+        }
+
+        .blog-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 1rem auto 0;
+        }
+
+        /* Blog Post Grid Layout */
+        .blog-layout {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 4rem;
+            padding: 3rem 0;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            padding-bottom: 2rem; /* Space before pagination */
+        }
+
+        .post-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .post-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .post-thumbnail {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .post-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .post-card:hover .post-thumbnail img {
+            transform: scale(1.05);
+        }
+
+        .post-content {
+            padding: 1.5rem 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post-meta {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .post-meta .category {
+            display: inline-block;
+            background: var(--light);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .post-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .post-excerpt {
+            flex-grow: 1;
+            color: var(--text);
+        }
+        
+        .read-more-btn {
+            margin-top: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .read-more-btn:hover {
+            color: var(--secondary);
+            gap: 1rem;
+        }
+        
+        /* Sidebar Styling */
+        .sidebar {
+            padding-top: 2rem;
+        }
+        
+        .sidebar-widget {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .sidebar-widget h4 {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .sidebar-list a {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--text);
+            transition: var(--transition);
+        }
+        
+        .sidebar-list a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .blog-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                padding-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">TechVision</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="contact.html" class="cta-button">Contact</a></li>
+            </ul>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- Blog Hero -->
+    <section class="blog-hero">
+        <div class="container">
+            <h1>TechVision Insights</h1>
+            <p>Deep dives into cloud computing, AI advancements, product design philosophy, and the future of enterprise technology.</p>
+        </div>
+    </section>
+
+    <!-- Main Content Layout -->
+    <section class="section">
+        <div class="container">
+            <div class="blog-layout">
+                <!-- Main Article List -->
+                <div class="main-content">
+                    <div class="blog-grid">
+                        
+                        <!-- Post 1 -->
+                        <article class="post-card">
+                            <a href="#" class="post-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1518770660439-463619bbd4e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="AI Trends">
+                            </a>
+                            <div class="post-content">
+                                <div class="post-meta">
+                                    <span class="category">Artificial Intelligence</span>
+                                    <i class="far fa-calendar-alt"></i> Oct 26, 2023
+                                </div>
+                                <h3>The Rise of Generative AI in Enterprise Workflows</h3>
+                                <p class="post-excerpt">Generative models are moving beyond text generation to revolutionize complex coding, design validation, and rapid prototyping across large organizations...</p>
+                                <a href="#" class="read-more-btn">Read Full Article <i class="fas fa-chevron-right"></i></a>
+                            </div>
+                        </article>
+
+                        <!-- Post 2 -->
+                        <article class="post-card">
+                            <a href="#" class="post-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cloud Security">
+                            </a>
+                            <div class="post-content">
+                                <div class="post-meta">
+                                    <span class="category">Security</span>
+                                    <i class="far fa-calendar-alt"></i> Oct 20, 2023
+                                </div>
+                                <h3>Securing Multi-Cloud Deployments in 2024</h3>
+                                <p class="post-excerpt">Managing consistent security policies across AWS, Azure, and GCP is a major hurdle. We break down zero-trust integration strategies for hybrid environments...</p>
+                                <a href="#" class="read-more-btn">Read Full Article <i class="fas fa-chevron-right"></i></a>
+                            </div>
+                        </article>
+
+                        <!-- Post 3 -->
+                        <article class="post-card">
+                            <a href="#" class="post-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1556740714-88ca3e6bba8a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="UX Design">
+                            </a>
+                            <div class="post-content">
+                                <div class="post-meta">
+                                    <span class="category">Design & UX</span>
+                                    <i class="far fa-calendar-alt"></i> Oct 15, 2023
+                                </div>
+                                <h3>Why Simplicity is the Ultimate Form of Sophistication in SaaS</h3>
+                                <p class="post-excerpt">Our Head of Design discusses the hidden complexity behind creating interfaces that feel effortless and intuitive for enterprise users...</p>
+                                <a href="#" class="read-more-btn">Read Full Article <i class="fas fa-chevron-right"></i></a>
+                            </div>
+                        </article>
+
+                        <!-- Post 4 -->
+                        <article class="post-card">
+                            <a href="#" class="post-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1504707748668-26a63b81537b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tech Vision">
+                            </a>
+                            <div class="post-content">
+                                <div class="post-meta">
+                                    <span class="category">Company News</span>
+                                    <i class="far fa-calendar-alt"></i> Oct 10, 2023
+                                </div>
+                                <h3>TechVision Secures Series B Funding for Global Expansion</h3>
+                                <p class="post-excerpt">We are excited to announce a major funding round that will fuel product innovation and scaling our engineering teams worldwide...</p>
+                                <a href="#" class="read-more-btn">Read Full Article <i class="fas fa-chevron-right"></i></a>
+                            </div>
+                        </article>
+                        
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div style="text-align: center; margin-top: 3rem;">
+                        <a href="#" class="btn" style="background: var(--secondary); border-color: var(--secondary); margin: 0 0.5rem;">Prev</a>
+                        <span style="padding: 0 1rem; font-weight: bold; color: var(--dark);">1 / 5</span>
+                        <a href="#" class="btn" style="background: var(--secondary); border-color: var(--secondary); margin: 0 0.5rem;">Next</a>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-widget">
+                        <h4>Categories</h4>
+                        <ul class="sidebar-list">
+                            <li><a href="#">Artificial Intelligence (14)</a></li>
+                            <li><a href="#">Cloud & DevOps (9)</a></li>
+                            <li><a href="#">Product Strategy (22)</a></li>
+                            <li><a href="#">Security & Compliance (11)</a></li>
+                            <li><a href="#">Company News (5)</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h4>Latest Posts</h4>
+                        <ul class="sidebar-list">
+                            <li><a href="#">The Future of Serverless Computing</a></li>
+                            <li><a href="#">5 Rules for Effective Remote Collaboration</a></li>
+                            <li><a href="#">Why Your Database Needs Vector Search</a></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="color: white; display: block; margin-bottom: 1.5rem; font-size: 1.8rem;">TechVision<span style="color: var(--accent);">.</span></a>
+                    <p style="color: #adb5bd; margin-bottom: 1.5rem;">Building the future through innovation, collaboration, and exceptional technology solutions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-dribbble"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col"><h3>Our Company</h3><ul class="footer-links"><li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li><li><a href="product.html"><i class="fas fa-chevron-right"></i> Our Solutions</a></li><li><a href="team.html"><i class="fas fa-chevron-right"></i> Our Team</a></li></ul></div>
+                <div class="footer-col"><h3>Resources</h3><ul class="footer-links"><li><a href="#"><i class="fas fa-chevron-right"></i> Documentation</a></li><li><a href="#"><i class="fas fa-chevron-right"></i> Support Center</a></li><li><a href="#"><i class="fas fa-chevron-right"></i> Case Studies</a></li></ul></div>
+                <div class="footer-col"><h3>Legal</h3><ul class="footer-links"><li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li><li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li></ul></div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 TechVision. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // JS for Mobile Nav Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                    this.innerHTML = this.innerHTML === '<i class="fas fa-bars"></i>' ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+                });
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.classList.remove('active');
+                        mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
